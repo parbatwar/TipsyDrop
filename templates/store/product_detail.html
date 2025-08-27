@@ -47,11 +47,9 @@
                 <div class="item-option-select">
                   <h6>Select Size</h6>
                   <select name="size" class="form-control">
-                    <option value="" disabled selected>Select</option>
-                    {%for i in product.variation_set.sizes%}
-                    <option value="{{ i.variation_value | lower }}">
-                      {{i.variation_value | capfirst}}
-                    </option>
+                    <option value="" disabled selected>Select Size</option>
+                    {%for i in product.variation_set.all%}
+                    <option value="{{ i.variation_value }}">{{i.variation_value}}</option>
                     {%endfor%}
                   </select>
                 </div>

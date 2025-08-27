@@ -8,7 +8,7 @@
         <div class="card">
           <div class="card-body">
             <h4 class="card-title mb-4">Billing Address</h4>
-            <form action="#" method="POST">
+            <form action="{%url 'place_order'%}" method="POST">
               {%csrf_token%}
               <div class="form-row">
                 <div class="col form-group">
@@ -186,7 +186,7 @@
             <button
               type="submit"
               name="submit"
-              class="btn btn-primary btn-block"
+              class="btn btn-info btn-block"
             >
               Place Order
             </button>

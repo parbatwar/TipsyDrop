@@ -1,0 +1,56 @@
+{% extends 'master/base.html' %}
+{% load static %}
+{% block content %}
+<section class="section-conten padding-y bg">
+  <div class="container">
+    <div class="row">
+      <aside class="col-md-3">
+        {% include 'accounts/includes/sidebar.html' %}
+      </aside>
+      <main class="col-md-9">
+        <article class="card">
+          <header class="card-header">
+            <strong class="d-inline-block mr-3">Your order history</strong>
+          </header>
+          <div class="card-body">
+            <div class="row">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">Order #</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Products</th>
+                    <th scope="col">Order Total</th>
+                    <th scope="col">Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for order in orders %}
+                  <tr>
+                    <th scope="row">
+                      <a href="{% url 'order_details' order.id %}">
+                        {{ order.order_number }}
+                      </a>
+                    </th>
+                    <td>{{ order.full_name }}</td>
+                    <td>
+                      {% for op in order.orderproduct_set.all %}
+                        {{ op.product.product_name }}{% if not forloop.last %}, {% endif %}
+                      {% empty %}
+                        -
+                      {% endfor %}
+                    </td>
+                    <td>{{ order.order_total }}</td>
+                    <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% autoescape off %}
+
+Hi {{ user.first_name }},
+
+YOUR ORDER HAS BEEN RECEIVED
+Order Number: {{ order.order_number }}
+
+Items:
+{% for item in items %}
+
+{{ item.product.product_name }} (x{{ item.quantity }}) - {{ item.product.price }}
+{% endfor %}
+
+Total: Rs. {{ amount_paid }}
+
+Thanks for shopping with us!
+{% endautoescape %}

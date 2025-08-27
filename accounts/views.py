@@ -12,6 +12,7 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import F
 from carts.models import Cart, CartItem
+from orders.models import Order, OrderProduct
 # Password change
 from . forms import CustomPasswordChangeForm
 from django.contrib.auth import update_session_auth_hash
@@ -243,7 +244,25 @@ def edit_product(request, product_id):
 
 @login_required(login_url = 'user_login')
 def my_orders(request):
-    return render(request, 'accounts/my_orders.html')
+    orders = Order.objects.filter(user=request.user).order_by('-created_at')
+    context = {
+        'orders': orders,
+    }
+    return render(request, 'accounts/orders/my_orders.html',context)
+
+@login_required(login_url = 'user_login')
+def my_sales(request):
+    data = (
+        OrderProduct.objects
+        .filter(product__owner=request.user, order__is_ordered=True)
+        .select_related('order', 'product', 'user')
+        .prefetch_related('variations')
+        .order_by('-created_at')
+    )
+    context = {
+        'data': data
+    }
+    return render(request, 'accounts/orders/my_sales.html', context)
 
 @login_required(login_url = 'user_login')
 def add_product(request):
@@ -298,3 +317,13 @@ def change_password(request):
     else:
         form = CustomPasswordChangeForm(request.user)
     return render(request, 'accounts/change_password.html', {'form': form})
+
+def order_details(request, order_id):
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    order_products = OrderProduct.objects.filter(order=order)
+
+    context = {
+        "order": order,
+        "order_detail": order_products,
+    }
+    return render(request, "accounts/order_detail.html", context)
