@@ -35,12 +35,12 @@
                     <td>{{ order.full_name }}</td>
                     <td>
                       {% for op in order.orderproduct_set.all %}
-                        {{ op.product.product_name }}{% if not forloop.last %}, {% endif %}
+                        {{ op.product.product_name }}{% if not forloop.last %},  {% endif %}
                       {% empty %}
                         -
                       {% endfor %}
                     </td>
-                    <td>{{ order.order_total }}</td>
+                    <td>Rs. {{ order.order_total }}</td>
                     <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
                   </tr>
                   {% endfor %}

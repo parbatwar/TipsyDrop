@@ -15,7 +15,7 @@
                         <!-- Start .row -->
                         <div class="col-lg-6">
                             <!-- col-lg-6 start here -->
-                            <div class="invoice-logo"><img src="{%static 'images/logo1.png'%}" alt="Invoice logo" style="max-height: 40px;"></div>
+                            <div class="invoice-logo"><img src="{%static 'images/logo2.png'%}" alt="Invoice logo" style="max-height: 40px;"></div>
                         </div>
                         <!-- col-lg-6 end here -->
                         <div class="col-lg-6">
@@ -56,35 +56,40 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                          {% for item in order_detail %}
+                                            {% for item in ordered_products %}
                                             <tr>
-                                                <td>{{item.product.product_name}}
-                                                  <p class="text-muted small">
-                                          			{% if item.variations.all %}
-                                          				{% for i in item.variations.all %}
-                                          					{{ i.variation_category | capfirst }} : {{ i.variation_value | capfirst }} <br>
-                                          				{% endfor %}
-                                          			{% endif %}
-                                          				</p>
+                                                <td>
+                                                    {{ item.product.product_name }}
+                                                    <p class="text-muted small">
+                                                        {% if item.variations.all %}
+                                                            {% for i in item.variations.all %}
+                                                                {{ i.variation_category|capfirst }} : {{ i.variation_value|capfirst }} <br>
+                                                            {% endfor %}
+                                                        {% endif %}
+                                                    </p>
                                                 </td>
-                                                <td class="text-center">{{item.quantity}}</td>
-                                                <td class="text-center">Rs. {{item.product_price}} NPR</td>
+                                                <td class="text-center">{{ item.quantity }}</td>
+                                                <td class="text-center">Rs. {{ item.product_price|floatformat:2 }}</td>
                                             </tr>
-                                          {% endfor %}
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="3" class="text-center">No products found in this order.</td>
+                                            </tr>
+                                            {% endfor %}
                                         </tbody>
                                         <tfoot>
                                             <tr>
                                                 <th colspan="2" class="text-right">Sub Total:</th>
-                                                <th class="text-center">Rs. {{subtotal}} NPR</th>
+                                                <th class="text-center">Rs. {{subtotal}} </th>
                                             </tr>
                                             <tr>
                                                 <th colspan="2" class="text-right">Tax:</th>
-                                                <th class="text-center">Rs. {{order.tax}} NPR</th>
+                                                <th class="text-center">Rs. {{order.tax}} </th>
                                             </tr>
 
                                             <tr>
                                                 <th colspan="2" class="text-right">Grand Total:</th>
-                                                <th class="text-center">Rs. {{order.order_total}} NPR</th>
+                                                <th class="text-center">Rs. {{order.order_total}} </th>
                                             </tr>
                                         </tfoot>
                                     </table>

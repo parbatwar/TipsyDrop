@@ -318,12 +318,33 @@ def change_password(request):
         form = CustomPasswordChangeForm(request.user)
     return render(request, 'accounts/change_password.html', {'form': form})
 
+@login_required
 def order_details(request, order_id):
     order = get_object_or_404(Order, id=order_id, user=request.user)
-    order_products = OrderProduct.objects.filter(order=order)
+    ordered_products = OrderProduct.objects.filter(order=order)
+    subtotal = sum([p.product_price * p.quantity for p in ordered_products])
 
     context = {
-        "order": order,
-        "order_detail": order_products,
+        'order': order,
+        'ordered_products': ordered_products,
+        'subtotal': subtotal,
     }
-    return render(request, "accounts/order_detail.html", context)
+    return render(request, 'accounts/order_detail.html', context)
+
+@login_required
+def order_details_seller(request, order_id):
+    # Get all products in this order that belong to this seller
+    ordered_products = OrderProduct.objects.filter(order_id=order_id, product__owner=request.user)
+    
+    if not ordered_products.exists():
+        return HttpResponse("No products found in this order for you.")
+    
+    order = ordered_products.first().order
+    subtotal = sum([p.product_price * p.quantity for p in ordered_products])
+    
+    context = {
+        'order': order,
+        'ordered_products': ordered_products,
+        'subtotal': subtotal,
+    }
+    return render(request, 'accounts/order_detail.html', context)
